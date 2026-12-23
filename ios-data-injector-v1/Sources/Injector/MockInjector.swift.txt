@@ -1,0 +1,21 @@
+// MockInjector.swift
+import Foundation
+
+/// Simple mock injector useful for previews and tests.
+public struct MockInjector: DataInjector {
+    private let items: [InjectedItem]
+
+    public init(items: [InjectedItem]) {
+        self.items = items
+    }
+
+    public init(count: Int) {
+        self.items = (0..<count).map { i in
+            InjectedItem(id: "mock-\(i)", title: "Mock \(i)", subtitle: "Subtitle \(i)", type: "card")
+        }
+    }
+
+    public func fetchItems() async throws -> [InjectedItem] {
+        return items
+    }
+}

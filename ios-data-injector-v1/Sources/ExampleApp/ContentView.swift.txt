@@ -1,0 +1,71 @@
+// ContentView.swift
+import SwiftUI
+
+/// Small view model that drives ContentView from a DataInjector.
+@MainActor
+final class ContentViewModel: ObservableObject {
+    @Published var items: [InjectedItem] = []
+    @Published var errorMessage: String?
+
+    private let injector: DataInjector
+
+    init(injector: DataInjector) {
+        self.injector = injector
+    }
+
+    func load() async {
+        do {
+            let loaded = try await injector.fetchItems()
+            self.items = loaded
+            self.errorMessage = nil
+        } catch {
+            self.items = []
+            self.errorMessage = "Failed to load injected data: \(error.localizedDescription)"
+        }
+    }
+}
+
+struct ContentView: View {
+    @StateObject private var vm: ContentViewModel
+
+    init(injector: DataInjector) {
+        _vm = StateObject(wrappedValue: ContentViewModel(injector: injector))
+    }
+
+    var body: some View {
+        NavigationView {
+            Group {
+                if let error = vm.errorMessage {
+                    VStack(spacing: 12) {
+                        Text("Error").font(.title).foregroundColor(.red)
+                        Text(error).multilineTextAlignment(.center)
+                    }
+                    .padding()
+                } else if vm.items.isEmpty {
+                    Text("No injected content available").foregroundColor(.secondary)
+                } else {
+                    List(vm.items) { item in
+                        VStack(alignment: .leading) {
+                            Text(item.title).font(.headline)
+                            if let s = item.subtitle { Text(s).font(.subheadline).foregroundColor(.secondary) }
+                        }
+                        .padding(.vertical, 6)
+                    }
+                    .listStyle(.insetGrouped)
+                }
+            }
+            .navigationTitle("Injected Content")
+            .task { await vm.load() }
+        }
+    }
+}
+
+// A small preview using the mock injector
+#if DEBUG
+import Foundation
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView(injector: MockInjector(count: 3))
+    }
+}
+#endif

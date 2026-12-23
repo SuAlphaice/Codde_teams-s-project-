@@ -1,0 +1,14 @@
+[
+  {
+    "id": "item-1",
+    "title": "Welcome",
+    "subtitle": "This content is injected from JSON",
+    "type": "card"
+  },
+  {
+    "id": "item-2",
+    "title": "Feature",
+    "subtitle": "Data-driven feature card",
+    "type": "card"
+  }
+]

@@ -1,0 +1,17 @@
+// InjectionModels.swift
+import Foundation
+
+/// Model decoded from JSON and used by the app.
+public struct InjectedItem: Codable, Identifiable, Equatable {
+    public let id: String
+    public let title: String
+    public let subtitle: String?
+    public let type: String?
+
+    public init(id: String, title: String, subtitle: String?, type: String?) {
+        self.id = id
+        self.title = title
+        self.subtitle = subtitle
+        self.type = type
+    }
+}

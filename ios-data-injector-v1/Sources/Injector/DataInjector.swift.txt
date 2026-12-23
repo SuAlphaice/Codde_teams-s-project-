@@ -1,0 +1,8 @@
+// DataInjector.swift
+import Foundation
+
+/// Protocol for pluggable data sources that provide injected items at runtime.
+public protocol DataInjector {
+    /// Fetch items to inject into the UI. Implementations may read from bundle, network, or return mocks.
+    func fetchItems() async throws -> [InjectedItem]
+}

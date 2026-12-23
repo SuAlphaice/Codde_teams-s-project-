@@ -1,0 +1,53 @@
+// InjectorTests.swift
+import XCTest
+@testable import Injector
+import Foundation
+
+final class InjectorTests: XCTestCase {
+    func testSampleJSONDecodes() throws {
+        // Load sample_data.json from repository Resources folder
+        let bundleURL = URL(fileURLWithPath: #file)
+        // file: .../Tests/InjectorTests/InjectorTests.swift; go up to workspace root and into Resources
+        let testsDir = bundleURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let resourceURL = testsDir.appendingPathComponent("Resources/sample_data.json")
+        XCTAssertTrue(FileManager.default.fileExists(atPath: resourceURL.path), "sample_data.json should exist at \(resourceURL.path)")
+
+        let injector = BundledJSONInjector(resourceURL: resourceURL)
+        // In a real XCTest you'd use async tests; here we just show the intent.
+        // For CI run in Xcode the test will use async/await directly.
+        let items = try awaitValue { cont in
+            Task {
+                do {
+                    let res = try await injector.fetchItems()
+                    cont(.success(res))
+                } catch {
+                    cont(.failure(error))
+                }
+            }
+        }
+
+        XCTAssertEqual(items.count, 2)
+        XCTAssertEqual(items.first?.id, "item-1")
+        XCTAssertEqual(items.first?.title, "Welcome")
+    }
+
+    func testMockInjectorReturnsCount() async throws {
+        let mock = MockInjector(count: 4)
+        let items = try await mock.fetchItems()
+        XCTAssertEqual(items.count, 4)
+    }
+}
+
+// Helper to bridge XCTest + async/await when needed
+func awaitValue<T>(_ operation: (@escaping (Result<T, Error>) -> Void) -> Void, timeout: TimeInterval = 5) throws -> T {
+    let group = DispatchGroup()
+    group.enter()
+    var result: Result<T, Error>!
+    operation { r in result = r; group.leave() }
+    let waitResult = group.wait(timeout: .now() + timeout)
+    if waitResult == .timedOut { throw NSError(domain: "AwaitTimeout", code: 1) }
+    switch result! {
+    case .success(let v): return v
+    case .failure(let e): throw e
+    }
+}

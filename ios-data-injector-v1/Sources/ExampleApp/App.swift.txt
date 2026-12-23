@@ -1,0 +1,12 @@
+// App.swift
+import SwiftUI
+
+@main
+struct InjectorExampleApp: App {
+    // Use the bundled injector by default. In Xcode add sample_data.json to the app bundle.
+    var body: some Scene {
+        WindowGroup {
+            ContentView(injector: BundledJSONInjector())
+        }
+    }
+}
