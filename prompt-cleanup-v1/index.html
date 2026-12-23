@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Cleanup</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">Simple v1</p>
+      <h1>Prompt Cleanup</h1>
+      <p class="sub">Paste a messy prompt. Get a clearer one you can copy.</p>
+    </header>
+
+    <section class="panel">
+      <label class="label" for="messy">Messy prompt</label>
+      <textarea id="messy" rows="7" placeholder="Paste your messy prompt here..."></textarea>
+      <p class="hint">Example included below. Edit it or paste your own.</p>
+
+      <div class="options" aria-label="Cleanup options">
+        <label class="option"><input type="checkbox" id="shorter"> Make shorter</label>
+        <label class="option"><input type="checkbox" id="detailed"> Make more detailed</label>
+        <label class="option"><input type="checkbox" id="professional"> Make tone professional</label>
+      </div>
+
+      <div class="actions">
+        <button id="cleanBtn" class="primary" type="button">Clean up prompt</button>
+        <button id="exampleBtn" class="secondary" type="button">Use example</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="output-head">
+        <label class="label" for="cleaned">Cleaned prompt</label>
+        <button id="copyBtn" class="secondary small" type="button">Copy</button>
+      </div>
+      <textarea id="cleaned" rows="8" readonly placeholder="Your cleaned prompt will appear here..."></textarea>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="footer">
+      <p><strong>Example messy prompt:</strong> “hey can u um make this email sound better i need to tell boss i cant come tomorrow because i feel sick and also didnt finish report sry”</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

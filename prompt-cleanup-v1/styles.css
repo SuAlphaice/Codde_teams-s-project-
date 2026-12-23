@@ -1,0 +1,43 @@
+:root {
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #5b6472;
+  --line: #d9dfeb;
+  --accent: #2457d6;
+  --accent-dark: #1a45ad;
+  --ok: #1a7a46;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: linear-gradient(180deg,#eef3ff 0%, var(--bg) 100%); color: var(--text); }
+.app { max-width: 860px; margin: 0 auto; padding: 24px 16px 40px; }
+.hero { margin-bottom: 20px; }
+.eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font-size: 2rem; }
+.sub { margin: 8px 0 0; color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(31,41,55,.04); }
+.label { display: block; font-weight: 700; margin-bottom: 8px; }
+textarea { width: 100%; border: 1px solid #c8d2e3; border-radius: 10px; padding: 12px; font: inherit; line-height: 1.45; resize: vertical; color: var(--text); background: #fff; }
+textarea:focus, button:focus, input:focus { outline: 3px solid rgba(36,87,214,.18); outline-offset: 1px; border-color: var(--accent); }
+.hint { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
+.options { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 16px 0; }
+.option { display: flex; align-items: center; gap: 8px; font-size: .95rem; }
+.option input { width: 16px; height: 16px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+button { border: 0; border-radius: 10px; padding: 11px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+.primary { background: var(--accent); color: #fff; }
+.primary:hover { background: var(--accent-dark); }
+.secondary { background: #edf2fb; color: var(--text); border: 1px solid #d5deea; }
+.secondary:hover { background: #e3eaf7; }
+.small { padding: 8px 12px; font-size: .9rem; }
+.output-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.output-head .label { margin: 0; }
+.status { min-height: 1.2em; margin: 10px 0 0; color: var(--ok); font-size: .92rem; }
+.footer { color: var(--muted); font-size: .92rem; padding: 4px 2px; }
+@media (max-width: 640px) {
+  .app { padding: 16px 12px 28px; }
+  h1 { font-size: 1.7rem; }
+  .actions button { width: 100%; }
+  .output-head { align-items: flex-start; flex-direction: column; }
+}
